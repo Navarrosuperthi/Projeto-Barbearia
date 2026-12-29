@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | TrimSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <aside class="auth-arte">
+      <span class="logo">TRIMSYNC</span>
+      <h1>A ARTE<br>DO CORTE</h1>
+    </aside>
+    <section class="auth-form">
+      <form id="formLogin" novalidate>
+        <h2>Entrar</h2>
+        <p class="sub">Acesse sua conta para agendar ou gerenciar a barbearia.</p>
+        <label class="campo"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="campo"><span>Senha</span><input type="password" name="senha" autocomplete="current-password" required></label>
+        <p class="erro" id="erro" role="alert"></p>
+        <button type="submit" class="botao" id="entrar">Entrar</button>
+        <p class="troca">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+        <p class="demo" id="demo" hidden>Modo demonstração. Senha <code>123456</code> com:
+          <code>cliente@teste.com</code>, <code>barbeiro@teste.com</code> ou <code>admin@teste.com</code>.</p>
+      </form>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/paginas/login.js"></script>
+</body>
+</html>

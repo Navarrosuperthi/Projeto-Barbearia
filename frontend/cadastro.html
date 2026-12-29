@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta | TrimSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <aside class="auth-arte">
+      <span class="logo">TRIMSYNC</span>
+      <h1>SEU HORÁRIO<br>NA HORA</h1>
+    </aside>
+    <section class="auth-form">
+      <form id="formCadastro" novalidate>
+        <h2>Criar conta</h2>
+        <p class="sub">Leva menos de um minuto.</p>
+        <label class="campo"><span>Nome completo</span><input type="text" name="nome" autocomplete="name" required></label>
+        <label class="campo"><span>Telefone com DDD</span><input type="tel" name="telefone" autocomplete="tel" placeholder="(11) 99999-0000" required></label>
+        <label class="campo"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="campo"><span>Senha (mínimo 6 caracteres)</span><input type="password" name="senha" autocomplete="new-password" required></label>
+        <label class="campo"><span>Confirmar senha</span><input type="password" name="confirmar" autocomplete="new-password" required></label>
+        <label class="consentimento"><input type="checkbox" name="lgpd" required>
+          <span>Concordo com o uso dos meus dados (nome, telefone e e-mail) apenas para agendamentos e contato da barbearia.</span></label>
+        <p class="erro" id="erro" role="alert"></p>
+        <button type="submit" class="botao" id="criar">Criar conta</button>
+        <p class="troca">Já tem conta? <a href="login.html">Entrar</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/paginas/cadastro.js"></script>
+</body>
+</html>

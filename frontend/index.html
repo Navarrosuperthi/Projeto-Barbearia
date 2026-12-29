@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbearia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="#inicio" class="logo">Barbearia</a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+      <a href="#agendar" class="botao">Agendar horário</a>
+    </nav>
+  </header>
+
+  <!-- Coloque sua foto em assets/imagens/hero.jpg -->
+  <section class="hero" id="inicio">
+    <h1>A ARTE<br>DO CORTE</h1>
+    <ul class="hero-precos" id="heroPrecos"></ul>
+  </section>
+
+  <section class="claro" id="servicos">
+    <div class="miolo">
+      <h2>Nossos serviços</h2>
+      <p class="sub">Cada serviço é feito com precisão e cuidado pela nossa equipe.</p>
+      <div class="grade-servicos" id="gradeServicos"></div>
+    </div>
+  </section>
+
+  <section class="escuro" id="agendar">
+    <div class="miolo estreito">
+      <h2 class="centro">Agende seu horário</h2>
+      <p class="sub centro">Escolha o serviço, o barbeiro, a data e o horário.</p>
+
+      <p class="rotulo">Serviço</p>
+      <div class="opcoes tres" id="opServicos"></div>
+
+      <p class="rotulo">Barbeiro</p>
+      <div class="opcoes tres" id="opBarbeiros"></div>
+
+      <div class="cal-cab">
+        <button type="button" id="mesAnt" aria-label="Mês anterior">‹</button>
+        <strong id="mesTitulo"></strong>
+        <button type="button" id="mesProx" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="cal" id="calendario"></div>
+
+      <p class="rotulo">Horário</p>
+      <div class="horarios" id="horarios"><span class="dica">Escolha uma data para ver os horários.</span></div>
+
+      <button type="button" class="botao grande" id="confirmar" disabled>Confirmar agendamento</button>
+      <p class="resultado" id="resultado" role="status"></p>
+    </div>
+  </section>
+
+  <section class="claro" id="galeria">
+    <div class="miolo">
+      <h2>Nosso trabalho</h2>
+      <p class="sub">Um pouco da experiência única que nossos clientes tem direito.</p>
+      <!-- Troque os blocos por <img src="assets/imagens/foto1.jpg" alt="..."> -->
+      <div class="galeria" id="galeriaGrade"></div>
+    </div>
+  </section>
+
+  <section class="escuro" id="depoimentos">
+    <h2 class="centro">O que dizem</h2>
+    <div class="faixa"><div class="faixa-trilho" id="depoimentosTrilho"></div></div>
+  </section>
+
+  <section class="claro" id="contato">
+    <div class="miolo duas-colunas">
+      <div>
+        <h2>Onde estamos</h2>
+        <ul class="contato">
+          <li><strong>Rua Diadema, 553</strong><span>Santo André, SP</span></li>
+          <li><strong>(11) 97664-9962</strong><span>Ligue ou chame no WhatsApp</span></li>
+          <li><strong>Seg a Sex: 9h às 19h</strong><span>Sáb: 9h às 18h · Dom: fechado</span></li>
+        </ul>
+      </div>
+      <!-- Troque o src pelo embed do Google Maps do seu endereço -->
+      <iframe class="mapa" title="Mapa" loading="lazy"
+        src="https://www.google.com/maps?q=Santo+Andr%C3%A9+SP&output=embed"></iframe>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <span class="logo">Barbearia</span>
+    <span>© 2026 Barbearia. Todos os direitos reservados.</span>
+    <span><a href="#">Instagram</a> <a href="#">TikTok</a></span>
+  </footer>
+
+  <script src="js/paginas/home.js"></script>
+</body>
+</html>
