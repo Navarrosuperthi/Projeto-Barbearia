@@ -2,11 +2,14 @@ const form = document.getElementById('formLogin');
 const erro = document.getElementById('erro');
 const botao = document.getElementById('entrar');
 
-// Se já está logado, vai direto para a tela do seu perfil
-const logado = usuarioLogado();
-if (logado && localStorage.getItem('token')) irParaInicio(logado.perfil);
-
 if (CONFIG.MODO_DEMO) document.getElementById('demo').hidden = false;
+
+// Ao voltar para esta tela pelo botão do navegador, o formulário volta limpo e o botão ativo
+window.addEventListener('pageshow', () => {
+  botao.disabled = false;
+  erro.textContent = '';
+  form.senha.value = '';
+});
 
 form.onsubmit = async (e) => {
   e.preventDefault();
@@ -17,7 +20,7 @@ form.onsubmit = async (e) => {
       metodo: 'POST',
       corpo: { email: form.email.value.trim(), senha: form.senha.value },
     });
-    salvarSessao(dados);
+    salvarSessao(dados); // entrar de novo com outra conta substitui a sessão anterior
     irParaInicio(dados.usuario.perfil); // cliente, barbeiro ou admin
   } catch (err) {
     erro.textContent = err.message;

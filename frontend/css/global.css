@@ -35,7 +35,7 @@ h2 { font-size: clamp(2.8rem, 7vw, 4.5rem); }
 /* Hero */
 .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;
   padding: 96px clamp(16px, 6vw, 80px) 48px; text-align: right;
-  background: linear-gradient(90deg, rgba(26,26,26,.2), rgba(26,26,26,.85)), url("../assets/imagens/hero.jpg") center / cover, #2b221b; }
+  background: linear-gradient(90deg, rgba(26,26,26,.2), rgba(26,26,26,.85)), url("../assets/imagens/patrao.jpg") center 9% / cover, #2b221b; }
 .hero h1 { font-size: clamp(4.5rem, 15vw, 11rem); }
 .hero-precos { list-style: none; width: min(340px, 100%); margin-top: 40px; }
 .hero-precos li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--linha);

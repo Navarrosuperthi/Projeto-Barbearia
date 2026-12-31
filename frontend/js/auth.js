@@ -26,9 +26,9 @@ function salvarSessao({ token, usuario }) {
 function sair() {
   localStorage.removeItem('token');
   localStorage.removeItem('usuario');
-  location.href = RAIZ + 'login.html';
+  location.replace(RAIZ + 'login.html');
 }
-function irParaInicio(perfil) { location.href = RAIZ + DESTINOS[perfil]; }
+function irParaInicio(perfil) { location.replace(RAIZ + DESTINOS[perfil]); }
 
 // Protege a página: sem login volta ao login; perfil errado vai para o início do seu perfil
 function exigirPerfil(perfis) {
@@ -48,3 +48,8 @@ function montarMenu() {
   document.getElementById('btnSair').onclick = sair;
 }
 document.addEventListener('DOMContentLoaded', montarMenu);
+
+// Voltar no navegador após sair não pode mostrar uma página protegida guardada em cache
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && document.getElementById('menu') && !usuarioLogado()) location.replace(RAIZ + 'login.html');
+});

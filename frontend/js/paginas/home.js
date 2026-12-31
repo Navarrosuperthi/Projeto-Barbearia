@@ -92,12 +92,28 @@ $('horarios').onclick = (e) => {
 function atualizarBotao() { $('confirmar').disabled = !(estado.servico && estado.barbeiro && estado.data && estado.hora); }
 $('confirmar').onclick = () => {
   const s = servicos.find(x => x.id === estado.servico), b = barbeiros.find(x => x.id === estado.barbeiro);
-  $('resultado').textContent = `Agendado: ${s.nome} com ${b.nome}, ${estado.data.toLocaleDateString('pt-BR')} às ${estado.hora}.`;
+  const dataExtenso = estado.data.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+  $('resultado').innerHTML = `
+    <div class="ticket">
+      <div class="ticket-topo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>AGENDAMENTO CONFIRMADO</div>
+      <div class="ticket-corpo">
+        <div><small>Serviço</small><strong>${s.nome}</strong></div>
+        <div><small>Barbeiro</small><strong>${b.nome}</strong></div>
+        <div><small>Data</small><strong class="cap">${dataExtenso}</strong></div>
+        <div class="ticket-hora">${estado.hora}</div>
+      </div>
+      <div class="ticket-corte"></div>
+      <div class="ticket-rodape"><span>TOTAL</span><span>${brl(s.preco)}</span></div>
+    </div>`;
+  $('resultado').scrollIntoView({ behavior: 'smooth', block: 'center' });
   // Próximo passo: enviar para POST /agendamentos via api.js
 };
 
 // Galeria e depoimentos
-$('galeriaGrade').innerHTML = '<div role="img" aria-label="Foto da barbearia"></div>'.repeat(8);
+const fotos = ['corte1.jpg', 'corte2.jpg', 'corte3.jpg', 'corte4.jpg', 'corte5.jpg', 'corte6.jpg', 'corte7.jpg', 'corte8.jpg'];
+$('galeriaGrade').innerHTML = fotos
+  .map((arquivo, i) => `<img src="assets/imagens/${arquivo}" alt="Foto de corte ${i + 1}" loading="lazy">`)
+  .join('');
 const cards = depoimentos.map(([n, t]) => `<figure class="depoimento"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><p>"${t}"</p><strong>${n.toUpperCase()}</strong></figure>`).join('');
 $('depoimentosTrilho').innerHTML = cards + cards; // duplicado para o loop contínuo
 

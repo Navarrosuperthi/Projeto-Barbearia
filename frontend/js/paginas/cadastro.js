@@ -30,3 +30,6 @@ form.onsubmit = async (e) => {
     botao.disabled = false;
   }
 };
+
+// Ao voltar pelo botão do navegador, o botão não pode ficar travado
+window.addEventListener('pageshow', () => { botao.disabled = false; });
